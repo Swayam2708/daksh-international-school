@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import { ACADEMIC_PROGRAMS } from '../data/schoolData';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export function AcademicPrograms() {
   const [selectedProgram, setSelectedProgram] = useState(null);
@@ -37,7 +38,7 @@ export function AcademicPrograms() {
         {/* Three Large Program Cards */}
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
           {ACADEMIC_PROGRAMS.map((program, idx) => (
-            <motion.article
+            <motion.div
               key={program.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -47,45 +48,48 @@ export function AcademicPrograms() {
                 delay: idx * 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group flex flex-col overflow-hidden rounded-[22px] border border-[#102A43]/8 bg-white shadow-[0_10px_35px_rgba(16,42,67,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_50px_rgba(16,42,67,0.12)]"
             >
-              {/* Image with Hover Zoom */}
-              <div className="relative h-64 sm:h-72 overflow-hidden bg-[#102A43]/5">
-                <img
-                  src={program.image}
-                  alt={program.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071B33]/65 via-transparent to-transparent" />
-                <span className="absolute bottom-4 left-5 inline-flex items-center rounded-full border border-[#D4AF37]/50 bg-[#071B33]/80 px-3.5 py-1 font-nav text-[12px] font-semibold tracking-wider text-[#E8CC6B] backdrop-blur-md">
-                  {program.stage}
-                </span>
-              </div>
+              <Tilt3DCard maxTilt={7} scaleOnHover={1.015} glareOpacity={0.2}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-[22px] glass-card transition-all duration-300 hover:shadow-[0_24px_55px_rgba(16,42,67,0.14)]">
+                  {/* Image with Hover Zoom */}
+                  <div className="relative h-64 sm:h-72 overflow-hidden bg-[#102A43]/5">
+                    <img
+                      src={program.image}
+                      alt={program.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071B33]/65 via-transparent to-transparent" />
+                    <span className="absolute bottom-4 left-5 inline-flex items-center rounded-full border border-[#D4AF37]/50 bg-[#071B33]/70 px-3.5 py-1 font-nav text-[12px] font-semibold tracking-wider text-[#E8CC6B] backdrop-blur-md">
+                      {program.stage}
+                    </span>
+                  </div>
 
-              {/* Card Body */}
-              <div className="flex flex-1 flex-col justify-between p-7">
-                <div>
-                  <h3 className="font-heading text-[24px] sm:text-[26px] font-bold text-[#102A43]">
-                    {program.title}
-                  </h3>
-                  <p className="mt-3 font-body text-[15px] leading-relaxed text-[#64748B]">
-                    {program.description}
-                  </p>
-                </div>
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col justify-between p-7">
+                    <div>
+                      <h3 className="font-heading text-[24px] sm:text-[26px] font-bold text-[#102A43]">
+                        {program.title}
+                      </h3>
+                      <p className="mt-3 font-body text-[15px] leading-relaxed text-[#64748B]">
+                        {program.description}
+                      </p>
+                    </div>
 
-                <div className="mt-7 pt-5 border-t border-[#102A43]/8">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProgram(program)}
-                    className="group/btn inline-flex items-center gap-2 font-nav text-[14.5px] font-semibold text-[#102A43] transition-colors hover:text-[#1D4ED8]"
-                  >
-                    <span>Explore Program</span>
-                    <ArrowRight className="h-4 w-4 text-[#D4AF37] transition-transform duration-300 group-hover/btn:translate-x-1.5" />
-                  </button>
-                </div>
-              </div>
-            </motion.article>
+                    <div className="mt-7 pt-5 border-t border-[#102A43]/10">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProgram(program)}
+                        className="group/btn inline-flex items-center gap-2 font-nav text-[14.5px] font-semibold text-[#102A43] transition-colors hover:text-[#1D4ED8]"
+                      >
+                        <span>Explore Program</span>
+                        <ArrowRight className="h-4 w-4 text-[#D4AF37] transition-transform duration-300 group-hover/btn:translate-x-1.5" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </Tilt3DCard>
+            </motion.div>
           ))}
         </div>
       </div>

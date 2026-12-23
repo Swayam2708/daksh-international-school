@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FACILITIES } from '../data/schoolData';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export function FacilitiesSection() {
   return (
@@ -29,7 +30,7 @@ export function FacilitiesSection() {
         {/* Asymmetrical Grid */}
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[270px]">
           {FACILITIES.map((facility, index) => (
-            <motion.article
+            <motion.div
               key={facility.id}
               initial={{ opacity: 0, y: 26 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -39,30 +40,34 @@ export function FacilitiesSection() {
                 delay: index * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`group relative min-h-[280px] overflow-hidden rounded-[22px] bg-[#071B33] shadow-lg ${facility.span}`}
+              className={`min-h-[280px] ${facility.span}`}
             >
-              <img
-                src={facility.image}
-                alt={facility.title}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-              />
-              {/* Dark Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071B33]/92 via-[#071B33]/35 to-transparent transition-opacity duration-300 group-hover:from-[#071B33]/95" />
+              <Tilt3DCard maxTilt={6} scaleOnHover={1.015} glareOpacity={0.22}>
+                <article className="group relative h-full w-full overflow-hidden rounded-[22px] bg-[#071B33] shadow-xl">
+                  <img
+                    src={facility.image}
+                    alt={facility.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                  />
+                  {/* Dark Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071B33]/90 via-[#071B33]/25 to-transparent" />
 
-              {/* Content */}
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                <span className="inline-block rounded-full border border-[#D4AF37]/40 bg-[#071B33]/75 px-3 py-1 font-nav text-[11px] font-semibold tracking-wider text-[#E8CC6B] uppercase backdrop-blur-md">
-                  {facility.category}
-                </span>
-                <h3 className="mt-2.5 font-heading text-[24px] sm:text-[26px] font-bold text-white">
-                  {facility.title}
-                </h3>
-                <p className="mt-1.5 max-w-md font-body text-[14px] sm:text-[14.5px] leading-relaxed text-white/80">
-                  {facility.description}
-                </p>
-              </div>
-            </motion.article>
+                  {/* Frosted Glassmorphism Content Bar */}
+                  <div className="absolute inset-x-4 bottom-4 rounded-2xl glass-card-dark p-4 sm:p-5 transition-transform duration-300 group-hover:-translate-y-1">
+                    <span className="inline-block rounded-full border border-[#D4AF37]/45 bg-[#071B33]/75 px-3 py-0.5 font-nav text-[10.5px] font-semibold tracking-wider text-[#E8CC6B] uppercase">
+                      {facility.category}
+                    </span>
+                    <h3 className="mt-2 font-heading text-[21px] sm:text-[23px] font-bold text-white">
+                      {facility.title}
+                    </h3>
+                    <p className="mt-1 max-w-md font-body text-[13.5px] leading-relaxed text-white/80">
+                      {facility.description}
+                    </p>
+                  </div>
+                </article>
+              </Tilt3DCard>
+            </motion.div>
           ))}
         </div>
       </div>

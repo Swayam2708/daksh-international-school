@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Compass, Cpu, ArrowRight } from 'lucide-react';
 import { INTRO_HIGHLIGHTS } from '../data/schoolData';
+import { Tilt3DCard } from './Tilt3DCard';
 
 const HIGHLIGHT_ICONS = {
   '01': Award,
@@ -17,7 +18,7 @@ export function SchoolIntro() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: Large Campus Photograph with Image Reveal */}
+          {/* Left: Large Campus Photograph with 3D Interactive Tilt & Reveal */}
           <motion.div
             initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
             whileInView={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
@@ -25,23 +26,25 @@ export function SchoolIntro() {
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             className="relative lg:col-span-6"
           >
-            <div className="relative overflow-hidden rounded-[22px] shadow-2xl shadow-[#102A43]/12">
-              <img
-                src="/images/intro-campus.jpg"
-                alt="Students collaborating at the Daksh International School courtyard"
-                loading="lazy"
-                className="h-[360px] sm:h-[460px] lg:h-[540px] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-              />
-              <div className="pointer-events-none absolute inset-0 rounded-[22px] ring-1 ring-inset ring-black/10" />
-            </div>
+            <Tilt3DCard maxTilt={8} scaleOnHover={1.015} glareOpacity={0.22}>
+              <div className="relative overflow-hidden rounded-[22px] shadow-2xl shadow-[#102A43]/15">
+                <img
+                  src="/images/intro-campus.jpg"
+                  alt="Students collaborating at the Daksh International School courtyard"
+                  loading="lazy"
+                  className="h-[360px] sm:h-[460px] lg:h-[540px] w-full object-cover transition-transform duration-700"
+                />
+                <div className="pointer-events-none absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/30" />
+              </div>
+            </Tilt3DCard>
 
-            {/* Subtle Architectural Floating Card */}
+            {/* Subtle Architectural Floating Glass Card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.35 }}
-              className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 rounded-2xl border border-[#102A43]/10 bg-white/95 p-5 shadow-xl shadow-[#102A43]/10 backdrop-blur-md"
+              className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:right-6 glass-card rounded-2xl p-5"
             >
               <p className="font-nav text-[11px] font-semibold tracking-[0.16em] text-[#D4AF37] uppercase">
                 Our Philosophy

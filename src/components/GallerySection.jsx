@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/schoolData';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export function GallerySection() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -94,41 +95,47 @@ export function GallerySection() {
         >
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item) => (
-              <motion.figure
+              <motion.div
                 layout
                 key={item.id}
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative break-inside-avoid overflow-hidden rounded-[20px] bg-white shadow-md cursor-pointer"
-                onClick={() => setLightboxItem(item)}
+                className="break-inside-avoid"
               >
-                <div className={`relative w-full overflow-hidden ${item.aspect}`}>
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                  />
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#071B33]/85 via-[#071B33]/20 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <div className="flex justify-end">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#102A43] shadow-lg">
-                        <ZoomIn className="h-5 w-5" />
-                      </span>
+                <Tilt3DCard maxTilt={9} scaleOnHover={1.02} glareOpacity={0.22}>
+                  <figure
+                    className="group relative overflow-hidden rounded-[20px] bg-white shadow-lg cursor-pointer"
+                    onClick={() => setLightboxItem(item)}
+                  >
+                    <div className={`relative w-full overflow-hidden ${item.aspect}`}>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                      />
+                      {/* Glassmorphism Hover Overlay */}
+                      <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#071B33]/85 via-[#071B33]/20 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <div className="flex justify-end">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/20 text-white backdrop-blur-md shadow-lg">
+                            <ZoomIn className="h-5 w-5" />
+                          </span>
+                        </div>
+                        <div className="rounded-xl glass-card-dark p-3.5">
+                          <span className="font-nav text-[10.5px] font-semibold tracking-wider text-[#D4AF37] uppercase">
+                            {item.category}
+                          </span>
+                          <figcaption className="mt-0.5 font-heading text-[18px] font-bold text-white">
+                            {item.title}
+                          </figcaption>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <span className="font-nav text-[11px] font-semibold tracking-wider text-[#D4AF37] uppercase">
-                        {item.category}
-                      </span>
-                      <figcaption className="mt-1 font-heading text-[20px] font-bold text-white">
-                        {item.title}
-                      </figcaption>
-                    </div>
-                  </div>
-                </div>
-              </motion.figure>
+                  </figure>
+                </Tilt3DCard>
+              </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
